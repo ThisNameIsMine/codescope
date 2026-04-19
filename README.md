@@ -6,15 +6,15 @@ Indexes your codebase into a searchable SQLite database combining semantic searc
 
 ## The Problem
 
-When you ask an LLM to fix a bug starting from a symptom ("the animation preview flickers"), it spends most of its time fumbling through files trying to locate the relevant code. By the time it finds what it needs, you've burned through context and patience.
+When you ask an LLM to fix a bug starting from a symptom ("checkout fails when applying a discount code"), it spends most of its time fumbling through files trying to locate the relevant code. By the time it finds what it needs, you've burned through context and patience.
 
 ## The Solution
 
 Index your codebase once. Then the LLM can:
 
-- **`search("animation preview flickering")`** - semantic search finds `LivePreview.tsx`, `SceneTransition.ts` instantly
-- **`lookup(file="LivePreview.tsx", query_type="imports")`** - shows the full dependency chain
-- **`analyze_robustness(path="src/editor/")`** - flags optional params missing null guards
+- **`search("checkout discount code validation failing")`** - semantic search finds `CheckoutForm.tsx`, `DiscountService.ts` instantly
+- **`lookup(file="DiscountService.ts", query_type="imports")`** - shows the full dependency chain
+- **`analyze_robustness(path="src/services/")`** - flags optional params missing null guards
 
 ## Who This Is For
 
@@ -109,11 +109,11 @@ In your Claude Code session, the LLM now has access to these tools:
 Typical hotfix workflow:
 
 ```
-You:  "The animation preview flickers when switching scenes"
-LLM:  calls search("animation preview scene switching flicker")
-      → LivePreview.tsx, SceneTransition.ts, useAnimationState.ts
-LLM:  calls lookup(file="LivePreview.tsx", query_type="dependencies")
-      → keyframeAnimationEngine, canvasRenderer, SceneContext
+You:  "Checkout fails when applying a discount code"
+LLM:  calls search("checkout discount code validation")
+      → CheckoutForm.tsx, DiscountService.ts, useCart.ts
+LLM:  calls lookup(file="DiscountService.ts", query_type="dependencies")
+      → PricingEngine, CartContext, PromotionValidator
 LLM:  reads those 4 files and starts fixing (2 turns instead of 12)
 ```
 
